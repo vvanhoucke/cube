@@ -1,0 +1,15 @@
+# Build outputs
+build/
+*.o
+*.d
+*.out
+
+# OS & editor files
+.DS_Store
+.vscode/
+.idea/
+*.swp
+*~
+
+# Scratch / alternate capture
+cube_juggle_capture.gif

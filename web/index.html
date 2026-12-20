@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bimanual 3-Cube Juggling &amp; In-Juggle Solver</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="viewer.js" defer></script>
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <span class="brand-title">CUBE JUGGLE</span>
+      <span class="conn-pill" id="conn-pill" title="Simulation API connection">
+        <span class="conn-dot" id="conn-dot"></span>
+        <span id="conn-text">Connecting</span>
+      </span>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="btn-play" class="btn btn-primary" type="button" title="Play / Pause (Space)">Pause</button>
+      <button id="btn-step" class="btn" type="button" title="Single frame step (S)">Step</button>
+    </div>
+
+    <div class="toolbar-group speed-group">
+      <span class="group-label">Speed</span>
+      <div class="speed-presets" id="speed-presets">
+        <button class="btn btn-xs" type="button" data-speed="0.25">0.25x</button>
+        <button class="btn btn-xs" type="button" data-speed="0.5">0.5x</button>
+        <button class="btn btn-xs active" type="button" data-speed="1">1x</button>
+        <button class="btn btn-xs" type="button" data-speed="2">2x</button>
+        <button class="btn btn-xs" type="button" data-speed="4">4x</button>
+        <button class="btn btn-xs" type="button" data-speed="8">8x</button>
+      </div>
+      <input id="speed-slider" type="range" min="0.25" max="8" step="0.25" value="1" aria-label="Simulation speed">
+      <span id="speed-val" class="mono speed-readout">1.00x</span>
+    </div>
+
+    <div class="toolbar-group">
+      <label class="group-label" for="seed-input">Seed</label>
+      <input id="seed-input" class="input-seed mono" type="number" value="42" min="0" step="1">
+      <button id="btn-scramble" class="btn btn-accent" type="button" title="Scramble & Reset (R)">Scramble / Reset</button>
+    </div>
+
+    <div class="toolbar-group">
+      <button id="btn-forces" class="btn btn-toggle active" type="button" aria-pressed="true" title="Toggle contact force arrows (F)">Forces</button>
+      <button id="btn-trails" class="btn btn-toggle active" type="button" aria-pressed="true" title="Toggle trajectory trails (T)">Trails</button>
+      <button id="btn-grid" class="btn btn-toggle active" type="button" aria-pressed="true" title="Toggle floor grid (G)">Grid</button>
+    </div>
+
+    <div class="toolbar-group cam-group" id="cam-presets">
+      <span class="group-label">Cam</span>
+      <button class="btn btn-xs active" type="button" data-cam="front">Front Cascade</button>
+      <button class="btn btn-xs" type="button" data-cam="left">Left Hand</button>
+      <button class="btn btn-xs" type="button" data-cam="right">Right Hand</button>
+      <button class="btn btn-xs" type="button" data-cam="side">Side</button>
+      <button class="btn btn-xs" type="button" data-cam="top">Top</button>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    <section class="viewport-wrap">
+      <canvas id="gl-canvas"></canvas>
+
+      <div class="viewport-overlay-top">
+        <div class="overlay-chip">
+          <span class="chip-label">Active Cube</span>
+          <span id="chip-active-cube" class="chip-value mono">Cube 0</span>
+        </div>
+        <div class="overlay-chip">
+          <span class="chip-label">Sim</span>
+          <span id="chip-sim-time" class="chip-value mono">0.000 s</span>
+        </div>
+        <div class="overlay-chip">
+          <span class="chip-label">Contacts</span>
+          <span id="chip-contacts" class="chip-value mono">0</span>
+        </div>
+      </div>
+
+      <div class="viewport-hint">
+        L-Drag: Orbit &middot; R-Drag / Shift+Drag: Pan &middot; Wheel: Zoom &middot; Space: Play/Pause &middot; 1-5: Cameras
+      </div>
+
+      <div id="webgl-error" class="webgl-error hidden" role="alert"></div>
+    </section>
+
+    <aside class="hud-panel">
+      <section class="hud-card">
+        <div class="card-header">
+          <h2>Telemetry &amp; Integrity</h2>
+          <span id="integrity-badge" class="badge badge-wait">WAITING</span>
+        </div>
+
+        <div class="metrics-grid">
+          <div class="metric">
+            <span class="metric-label">Sim Time</span>
+            <span id="stat-sim-time" class="metric-val mono">0.000 s</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Steps</span>
+            <span id="stat-steps" class="metric-val mono">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Drops</span>
+            <span id="stat-drops" class="metric-val mono metric-ok">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Multiplexes</span>
+            <span id="stat-multiplexes" class="metric-val mono metric-ok">0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Catches / Throws</span>
+            <span id="stat-catches-throws" class="metric-val mono">0 / 0</span>
+          </div>
+          <div class="metric">
+            <span class="metric-label">Physical Turns</span>
+            <span id="stat-turns" class="metric-val mono">0</span>
+          </div>
+        </div>
+
+        <div class="audit-grid" id="audit-details">
+          <div class="audit-item"><span>Pose Snaps</span><span id="aud-snap" class="mono">0</span></div>
+          <div class="audit-item"><span>Direct Mut.</span><span id="aud-mut" class="mono">0</span></div>
+          <div class="audit-item"><span>0-Contact Turns</span><span id="aud-zero" class="mono">0</span></div>
+          <div class="audit-item"><span>Cone Viol.</span><span id="aud-cone" class="mono">0</span></div>
+          <div class="audit-item"><span>FK Align</span><span id="aud-fk" class="mono">0</span></div>
+          <div class="audit-item"><span>Lin/Ang Res.</span><span id="aud-res" class="mono">0 / 0</span></div>
+        </div>
+      </section>
+
+      <section class="cubes-section" id="cubes-container"></section>
+    </aside>
+  </main>
+</body>
+</html>
