@@ -207,7 +207,28 @@
       color: var(--ink);
     }
 
-    /* Simulation GIF Showcase */
+    /* Embedded Video & Simulation GIF Showcases */
+    .video-figure {
+      margin: 24px 0 30px;
+    }
+
+    .video-frame {
+      background: #0e121a;
+      border-radius: var(--radius-lg);
+      padding: 10px;
+      border: 1px solid #262e3f;
+      box-shadow: 0 18px 44px rgba(14, 18, 26, 0.14);
+      overflow: hidden;
+    }
+
+    .video-frame iframe {
+      display: block;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 0;
+      border-radius: 10px;
+    }
+
     .sim-figure {
       margin: 30px -36px 34px;
     }
@@ -383,6 +404,22 @@
       <p>
         Back in 2013, Stanford University student Ravi Fernando uploaded to YouTube a video titled <a href="https://www.youtube.com/watch?v=K_gHa2x2OQA" target="_blank" rel="noopener noreferrer">&ldquo;Solving three cubes while juggling them&rdquo;</a>.
       </p>
+
+      <figure class="video-figure">
+        <div class="video-frame">
+          <iframe
+            src="https://www.youtube-nocookie.com/embed/K_gHa2x2OQA"
+            title="Solving three cubes while juggling them — Ravi Fernando (2013)"
+            loading="lazy"
+            referrerpolicy="strict-origin-when-cross-origin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <figcaption class="sim-caption">
+          Ravi Fernando, &ldquo;Solving three cubes while juggling them&rdquo; (2013).
+        </figcaption>
+      </figure>
 
       <p>
         This is a feat that few humans have matched: the <a href="https://cubejuggling.shivambansal.net/" target="_blank" rel="noopener noreferrer">official cube juggling leaderboard</a> lists the best performance at under two minutes. The <a href="https://cubejuggling.shivambansal.net/rules" target="_blank" rel="noopener noreferrer">rules are simple</a>: submit an uncut video of a bimanual robot solving three 3&times;3 cubes while juggling them. To my knowledge, no robot has ever accomplished this.
