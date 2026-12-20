@@ -19,7 +19,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
 
   <style>
     :root {
@@ -60,9 +60,9 @@
       margin: 0;
       background-color: var(--bg);
       color: var(--ink);
-      font-family: 'Newsreader', Georgia, 'Times New Roman', serif;
-      font-size: 19px;
-      line-height: 1.72;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: 17.5px;
+      line-height: 1.75;
     }
 
     /* Subtle 6-color Rubik's ribbon along the top edge */
@@ -137,73 +137,13 @@
     }
 
     .subtitle {
-      font-family: 'Newsreader', Georgia, serif;
-      font-size: clamp(1.2rem, 2.5vw, 1.5rem);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-size: clamp(1.1rem, 2.3vw, 1.35rem);
       font-weight: 400;
-      font-style: italic;
       color: var(--ink-secondary);
       max-width: 600px;
-      margin: 0 auto 22px;
-      line-height: 1.4;
-    }
-
-    .byline {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 14px;
-      color: var(--ink-muted);
-      margin-bottom: 24px;
-    }
-
-    .byline strong {
-      color: var(--ink);
-      font-weight: 600;
-    }
-
-    .action-links {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 10px;
-      margin-bottom: 36px;
-    }
-
-    .pill-link {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 13.5px;
-      font-weight: 500;
-      text-decoration: none;
-      color: var(--ink);
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 999px;
-      padding: 8px 16px;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
-    }
-
-    .pill-link:hover {
-      transform: translateY(-1px);
-      border-color: var(--ink);
-      box-shadow: 0 4px 12px rgba(20, 22, 26, 0.08);
-    }
-
-    .pill-link.primary {
-      background: var(--ink);
-      color: #ffffff;
-      border-color: var(--ink);
-    }
-
-    .pill-link.primary:hover {
-      background: #272b35;
-      border-color: #272b35;
-    }
-
-    .pill-link svg {
-      width: 15px;
-      height: 15px;
-      flex-shrink: 0;
+      margin: 0 auto 32px;
+      line-height: 1.45;
     }
 
     /* Hero Figure */
@@ -264,48 +204,6 @@
       line-height: 1.25;
       margin: 2.3em 0 0.75em;
       color: var(--ink);
-    }
-
-    /* Specs strip */
-    .challenge-specs {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-      margin: 28px 0 32px;
-    }
-
-    .spec-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px 16px 14px;
-      box-shadow: var(--shadow-card);
-    }
-
-    .spec-label {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 11px;
-      font-weight: 600;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--ink-muted);
-      margin-bottom: 6px;
-    }
-
-    .spec-value {
-      font-family: 'Space Grotesk', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 1.05rem;
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .spec-note {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-size: 12.5px;
-      color: var(--ink-secondary);
-      margin-top: 4px;
-      line-height: 1.35;
     }
 
     /* Simulation GIF Showcase */
@@ -455,13 +353,10 @@
 
     @media (max-width: 620px) {
       body {
-        font-size: 17.5px;
+        font-size: 16.5px;
       }
       .page-wrap {
         padding: 36px 18px 64px;
-      }
-      .challenge-specs {
-        grid-template-columns: 1fr;
       }
       .gauntlet-box {
         padding: 18px 18px;
@@ -485,29 +380,6 @@
 
       <h1>The CUBE-TOSS Challenge</h1>
       <p class="subtitle">Can a bimanual robot solve three 3&times;3 cubes while juggling them?</p>
-
-      <div class="byline">
-        Proposed by <strong>Vincent Vanhoucke</strong>
-      </div>
-
-      <nav class="action-links" aria-label="Challenge links">
-        <a class="pill-link primary" href="https://github.com/vvanhoucke/cube" target="_blank" rel="noopener noreferrer">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.48 2 2 6.58 2 12.26c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.49 0-.24-.01-.88-.01-1.72-2.78.62-3.37-1.37-3.37-1.37-.45-1.18-1.11-1.5-1.11-1.5-.91-.64.07-.63.07-.63 1 .07 1.53 1.06 1.53 1.06.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.55-1.14-4.55-5.08 0-1.12.39-2.04 1.03-2.76-.1-.26-.45-1.3.1-2.71 0 0 .84-.28 2.75 1.05A9.3 9.3 0 0 1 12 6.84c.85 0 1.71.12 2.51.35 1.91-1.33 2.75-1.05 2.75-1.05.55 1.41.2 2.45.1 2.71.64.72 1.03 1.64 1.03 2.76 0 3.95-2.34 4.82-4.57 5.07.36.32.68.94.68 1.9 0 1.37-.01 2.48-.01 2.82 0 .27.18.6.69.49A10.27 10.27 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z"/></svg>
-          Simulator on GitHub
-        </a>
-        <a class="pill-link" href="https://cubejuggling.shivambansal.net/" target="_blank" rel="noopener noreferrer">
-          Human Leaderboard
-        </a>
-        <a class="pill-link" href="https://cubejuggling.shivambansal.net/rules" target="_blank" rel="noopener noreferrer">
-          Rules
-        </a>
-        <a class="pill-link" href="https://www.corl.org/" target="_blank" rel="noopener noreferrer">
-          CoRL 2027
-        </a>
-        <a class="pill-link" href="#citation">
-          BibTeX
-        </a>
-      </nav>
 
       <figure class="hero-figure">
         <div class="hero-frame">
@@ -535,26 +407,8 @@
         This is a feat that few humans have matched: the <a href="https://cubejuggling.shivambansal.net/" target="_blank" rel="noopener noreferrer">official cube juggling leaderboard</a> lists the best performance at under two minutes. The <a href="https://cubejuggling.shivambansal.net/rules" target="_blank" rel="noopener noreferrer">rules are simple</a>: submit an uncut video of a bimanual robot solving three 3&times;3 cubes while juggling them. To my knowledge, no robot has ever accomplished this.
       </p>
 
-      <div class="challenge-specs" aria-label="Challenge summary">
-        <div class="spec-card">
-          <div class="spec-label">The Rule</div>
-          <div class="spec-value">1 Uncut Video</div>
-          <div class="spec-note">Bimanual robot solving three 3&times;3 cubes while juggling them</div>
-        </div>
-        <div class="spec-card">
-          <div class="spec-label">Human Benchmark</div>
-          <div class="spec-value">&lt; 2 Minutes</div>
-          <div class="spec-note">Tracked on the official cube juggling leaderboard</div>
-        </div>
-        <div class="spec-card">
-          <div class="spec-label">Robot Record</div>
-          <div class="spec-value">Unclaimed</div>
-          <div class="spec-note">First live demo floor: CoRL 2027 in Paris</div>
-        </div>
-      </div>
-
       <p>
-        It is obviously trivial to simulate: you can see my own low-effort version below, which took Gemini a single prompt and about a day to build, and is <a href="https://github.com/vvanhoucke/cube" target="_blank" rel="noopener noreferrer">open-sourced here</a>, though I doubt any simulation would be a good proxy to solving it in the real-world.
+        It is obviously relatively easy to simulate: you can see my own low-effort version below, which took Gemini a single prompt and about a day to build, and is <a href="https://github.com/vvanhoucke/cube" target="_blank" rel="noopener noreferrer">open-sourced here</a>, though I doubt any simulation would be a good proxy to solving it in the real-world.
       </p>
 
       <figure class="sim-figure">
