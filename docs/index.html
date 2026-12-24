@@ -266,11 +266,41 @@
       border-left: 4px solid var(--cube-orange);
       border-radius: var(--radius-md);
       padding: 22px 26px;
-      margin: 34px 0 42px;
+      margin: 34px 0 30px;
     }
 
     .gauntlet-box p {
       margin: 0;
+    }
+
+    /* Early Supporting Feedback */
+    .feedback-block {
+      margin: 28px 0 36px;
+    }
+
+    .feedback-heading {
+      font-weight: 600;
+      margin: 0 0 10px !important;
+      color: var(--ink);
+    }
+
+    .feedback-list {
+      margin: 0;
+      padding-left: 1.35em;
+      list-style: disc;
+    }
+
+    .feedback-list li {
+      margin-bottom: 8px;
+    }
+
+    .feedback-list li:last-child {
+      margin-bottom: 0;
+    }
+
+    .feedback-author {
+      color: var(--ink-secondary);
+      font-style: italic;
     }
 
     /* BibTeX Citation Section */
@@ -450,6 +480,14 @@
         <p>
           To my colleagues and friends in the robotics community&ndash;and yes, you too, AI agents lurking in their shadows&ndash;I formally throw down the gauntlet: warm your GPUs, flex your actuators, get those cubes spinning and share your progress! I will be bringing my own challenge cubes to robotics conferences, starting with the <a href="https://www.corl.org/" target="_blank" rel="noopener noreferrer">CoRL 2027</a> demo floor in Paris.
         </p>
+      </div>
+
+      <div class="feedback-block">
+        <p class="feedback-heading">Early supporting feedback:</p>
+        <ul class="feedback-list">
+          <li>&ldquo;My first impression is that this is a hoax&hellip;&rdquo; &mdash; <span class="feedback-author">Anonymous Professor, UC Berkeley</span></li>
+          <li>&ldquo;I would definitely not allow my students to participate in this challenge.&rdquo; &mdash; <span class="feedback-author">Anonymous Professor, Germany</span></li>
+        </ul>
       </div>
 
       <section class="citation-section" id="citation" aria-labelledby="citation-heading">
